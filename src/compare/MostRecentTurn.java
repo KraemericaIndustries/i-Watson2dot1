@@ -83,10 +83,10 @@ public class MostRecentTurn {
 
                     process.DashboardChanges.updateDashboard(dashboard);
 
-                    dashboard.buildUnknownLettersList();
-                    dashboard.sortUnknownLettersByFrequencyDescending();
-                    print.object.dashboard(dashboard);
-                    changesMade = true;
+//                    dashboard.buildUnknownLettersList();
+//                    dashboard.sortUnknownLettersByFrequencyDescending();
+//                    print.object.dashboard(dashboard);
+//                    changesMade = true;
                     break;
 
                 case "One letter changed, delta is 0":

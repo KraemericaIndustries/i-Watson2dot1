@@ -57,6 +57,7 @@ public class App {
                 if(dashboard.Turns.size() > 1) changesMade = compare.MostRecentTurn.againstAllOthers(dashboard);  //  PREVENT any attempt to compare turns when only 1 exists
                 if(changesMade) compare.AllTurns.againstEachOther(dashboard);
             }
+            guesses.clear();
 
             dashboard.reportNumber++;      //  INCREMENT the report number (lets us know how many turns we've taken)
         } while (!(latestResponse == 5));  //  WHILE the latest response is not 5

@@ -8,6 +8,7 @@ import transactSQL.Delete;
 
 import java.sql.SQLException;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Set;
 
 import static assess.AllTurns.removeDeterminedLettersFromAllTurns;
@@ -141,35 +142,105 @@ public class DashboardChanges {
 
     public static void checkAgainstKnownInAndKnownOut(Dashboard dashboard) {
 
-        for (Set<Character> group : dashboard.knownTogether) {
-            // Check if this group intersects with knownIn
+//        for (Set<Character> group : dashboard.knownTogether) {
+//            // Check if this group intersects with knownIn
+//            for (char c : group) {
+//                if (dashboard.knownIn.contains(c)) {
+//                    // If ANY character matches, merge the whole group
+//                    System.out.println(Colors.Ansi.paint(Colors.Ansi.GREEN, "           checkAgainstKnownInAndKnownOut: Since Known IN " + dashboard.knownIn + " contains [" + c + "], we now know that ALL of " + group + " are Known IN!"));
+//                    System.out.println(Colors.Ansi.paint(Colors.Ansi.BRIGHT_BLUE, "           Changing this: Pending changes to Known IN: " + process.DashboardChanges.changesToKnownIn));
+//                    changesToKnownIn.addAll(group);
+//                    System.out.println(Colors.Ansi.paint(Colors.Ansi.BRIGHT_BLUE, "           Changing this:       Pending changes to Known IN: " + process.DashboardChanges.changesToKnownIn));
+//                    group.clear();
+//                    System.out.println();
+//                    break; // No need to keep checking this group
+//                }
+//            }
+//        }
+
+
+        Iterator<Set<Character>> itKnownIn = dashboard.knownTogether.iterator();
+
+        while (itKnownIn.hasNext()) {
+            Set<Character> group = itKnownIn.next();
+
             for (char c : group) {
                 if (dashboard.knownIn.contains(c)) {
-                    // If ANY character matches, merge the whole group
-                    System.out.println(Colors.Ansi.paint(Colors.Ansi.GREEN, "           checkAgainstKnownInAndKnownOut: Since Known IN " + dashboard.knownIn + " contains [" + c + "], we now know that ALL of " + group + " are Known IN!"));
-                    System.out.println(Colors.Ansi.paint(Colors.Ansi.BRIGHT_BLUE, "           Changing this: Pending changes to Known IN: " + process.DashboardChanges.changesToKnownIn));
+                    System.out.println(Colors.Ansi.paint(
+                            Colors.Ansi.GREEN,
+                            "           checkAgainstKnownInAndKnownOut: Since " + dashboard.knownIn +
+                                    " is Known OUT, we now know that ALL of " + group + " are Known IN!"
+                    ));
+
+                    System.out.println(Colors.Ansi.paint(
+                            Colors.Ansi.BRIGHT_BLUE,
+                            "           Changing this: Pending changes to Known IN: " + process.DashboardChanges.changesToKnownIn
+                    ));
+
                     changesToKnownIn.addAll(group);
-                    System.out.println(Colors.Ansi.paint(Colors.Ansi.BRIGHT_BLUE, "           Changing this:       Pending changes to Known IN: " + process.DashboardChanges.changesToKnownIn));
-                    group.clear();
-                    System.out.println();
-                    break; // No need to keep checking this group
+
+                    System.out.println(Colors.Ansi.paint(
+                            Colors.Ansi.BRIGHT_BLUE,
+                            "           To this:       Pending changes to Known IN: " + process.DashboardChanges.changesToKnownOut
+                    ));
+
+                    itKnownIn.remove();   // <-- Removes the entire group from knownTogether
+                    break;         // Stop checking this group
                 }
             }
         }
 
-        for (Set<Character> group : dashboard.knownTogether) {
-            // Check if this group intersects with knownOut
+
+
+
+
+//        for (Set<Character> group : dashboard.knownTogether) {
+//            // Check if this group intersects with knownOut
+//            for (char c : group) {
+//                if (dashboard.knownOut.contains(c)) {
+//                    // If ANY character matches, merge the whole group
+//                    System.out.println(Colors.Ansi.paint(Colors.Ansi.GREEN, "           checkAgainstKnownInAndKnownOut: Since " + dashboard.knownOut + " is Known OUT, we now know that ALL of " + group + " are Known OUT!"));
+//                    System.out.println(Colors.Ansi.paint(Colors.Ansi.BRIGHT_BLUE, "           Changing this: Pending changes to Known OUT: " + process.DashboardChanges.changesToKnownOut));
+//                    changesToKnownOut.addAll(group);
+//                    System.out.println(Colors.Ansi.paint(Colors.Ansi.BRIGHT_BLUE, "           To this:       Pending changes to Known OUT: " + process.DashboardChanges.changesToKnownOut));
+//                    group.clear();
+//                    break; // No need to keep checking this group
+//                }
+//            }
+//        }
+
+
+        Iterator<Set<Character>> itKnownOut = dashboard.knownTogether.iterator();
+
+        while (itKnownOut.hasNext()) {
+            Set<Character> group = itKnownOut.next();
+
             for (char c : group) {
                 if (dashboard.knownOut.contains(c)) {
-                    // If ANY character matches, merge the whole group
-                    System.out.println(Colors.Ansi.paint(Colors.Ansi.GREEN, "           checkAgainstKnownInAndKnownOut: Since " + dashboard.knownOut + " is Known OUT, we now know that ALL of " + group + " are Known OUT!"));
-                    System.out.println(Colors.Ansi.paint(Colors.Ansi.BRIGHT_BLUE, "           Changing this: Pending changes to Known OUT: " + process.DashboardChanges.changesToKnownOut));
+                    System.out.println(Colors.Ansi.paint(
+                            Colors.Ansi.GREEN,
+                            "           checkAgainstKnownInAndKnownOut: Since " + dashboard.knownOut +
+                                    " is Known OUT, we now know that ALL of " + group + " are Known OUT!"
+                    ));
+
+                    System.out.println(Colors.Ansi.paint(
+                            Colors.Ansi.BRIGHT_BLUE,
+                            "           Changing this: Pending changes to Known OUT: " + process.DashboardChanges.changesToKnownOut
+                    ));
+
                     changesToKnownOut.addAll(group);
-                    System.out.println(Colors.Ansi.paint(Colors.Ansi.BRIGHT_BLUE, "           To this:       Pending changes to Known OUT: " + process.DashboardChanges.changesToKnownOut));
-                    group.clear();
-                    break; // No need to keep checking this group
+
+                    System.out.println(Colors.Ansi.paint(
+                            Colors.Ansi.BRIGHT_BLUE,
+                            "           To this:       Pending changes to Known OUT: " + process.DashboardChanges.changesToKnownOut
+                    ));
+
+                    itKnownOut.remove();   // <-- Removes the entire group from knownTogether
+                    break;         // Stop checking this group
                 }
             }
         }
+
+
     }
 }
