@@ -242,30 +242,31 @@ public class Select {
 
         for(Turn t : dashboard.Turns) {
             if(t.updatedResponse == 1) {
-                for(int i = 0; i <t.updatedGuess.length(); i++) {
+
+//                for(int i = 0; i <t.updatedGuess.length(); i++) {
                     charTable.addRow(t.updatedGuess);
+//                }
 
-                    String sql = "{ call FindWordPair(?) }";
+                String sql = "{ call FindWordPair(?) }";
 
-                    try (Connection conn = DriverManager.getConnection(urlToWatson, user, password);
-                         SQLServerCallableStatement stmt =
-                                 (SQLServerCallableStatement) conn.prepareCall(sql)) {
+                try (Connection conn = DriverManager.getConnection(urlToWatson, user, password);
+                     SQLServerCallableStatement stmt =
+                             (SQLServerCallableStatement) conn.prepareCall(sql)) {
 
-                        stmt.setStructured(1, "CharList", charTable);
+                    stmt.setStructured(1, "CharList", charTable);
 
-                        boolean hasResult = stmt.execute();
+                    boolean hasResult = stmt.execute();
 
-                        if (hasResult) {
-                            try (ResultSet rs = stmt.getResultSet()) {
-                                if (rs.next()) {
-                                    int id = rs.getInt("Id");
-                                    String w1 = rs.getString("word1");
-                                    String w2 = rs.getString("word2");
-                                    // Use the result
-                                    guesses.add(w1);
-                                    guesses.add(w2);
-//                                System.out.println("BREAKPOINT findTwoInOneOutFromOneOutFromWordPairs");
-                                }
+                    if (hasResult) {
+                        try (ResultSet rs = stmt.getResultSet()) {
+                            if (rs.next()) {
+                                int id = rs.getInt("Id");
+                                String w1 = rs.getString("word1");
+                                String w2 = rs.getString("word2");
+                                // Use the result
+                                guesses.add(w1);
+                                guesses.add(w2);
+//                              System.out.println("BREAKPOINT findTwoInOneOutFromOneOutFromWordPairs");
                             }
                         }
                     }
